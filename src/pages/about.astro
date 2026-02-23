@@ -1,0 +1,64 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import profileImage from "../assets/about/profile-image.png";
+import fishIllustration from "../assets/about/fish-illustration.png";
+---
+
+<Layout title="Carol Rang — About">
+  <section class="mx-auto max-w-3xl px-6 pt-28 pb-20">
+    <h1 class="mb-16 text-center text-4xl font-light tracking-wide sm:text-5xl">
+      About
+    </h1>
+
+    <div class="mb-10 flex justify-center">
+      <Image
+        src={profileImage}
+        alt="Fish illustration by Carol"
+        class="w-full max-w-md"
+        widths={[400, 800]}
+        sizes="(max-width: 768px) 100vw, 28rem"
+        quality={85}
+      />
+    </div>
+
+    <div class="mb-12 space-y-6 text-base leading-relaxed text-gray-800 sm:text-lg sm:leading-relaxed">
+      <p>
+        Hello, I'm Carol! I am currently a Graphic Design and Computer Science
+        (with a focus on Human-Computer Interactions) double-major at Oregon
+        State University. I enjoy all sorts of work, but I am most passionate
+        about user-centered design experiences, such as UI/UX design.
+      </p>
+
+      <p>
+        I enjoy drawing in my free time (like these fish!) – more fish coming
+        soon.
+      </p>
+
+      <p>
+        I would love to talk; feel free to connect with me on
+        <a
+          href="https://www.linkedin.com/in/carolrang/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-primary underline underline-offset-2 transition-colors hover:text-primary-dark"
+        >LinkedIn</a>, or email me at
+        <a
+          href="mailto:carolrang17@gmail.com"
+          class="text-primary underline underline-offset-2 transition-colors hover:text-primary-dark"
+        >carolrang17@gmail.com</a>.
+      </p>
+    </div>
+
+    <div class="flex justify-center">
+      <Image
+        src={fishIllustration}
+        alt="Fish illustration by Carol"
+        class="w-full max-w-md"
+        widths={[400, 800]}
+        sizes="(max-width: 768px) 100vw, 28rem"
+        quality={85}
+      />
+    </div>
+  </section>
+</Layout>

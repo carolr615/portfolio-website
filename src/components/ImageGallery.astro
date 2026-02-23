@@ -1,0 +1,65 @@
+---
+interface GalleryImage {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  images: GalleryImage[];
+  layout?: "full" | "side-by-side" | "grid-2" | "grid-4";
+}
+
+const { images, layout = "full" } = Astro.props;
+
+const pngImages = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/**/*.png",
+  { eager: true },
+);
+const jpgImages = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/**/*.jpg",
+  { eager: true },
+);
+const allImages = { ...pngImages, ...jpgImages };
+
+function resolve(name: string) {
+  for (const ext of [".png", ".jpg"]) {
+    const key = `../assets/${name}${ext}`;
+    if (allImages[key]) return allImages[key].default;
+  }
+  return undefined;
+}
+
+const layoutClass: Record<string, string> = {
+  full: "flex flex-col gap-8",
+  "side-by-side": "grid grid-cols-1 gap-6 sm:grid-cols-2",
+  "grid-2": "grid grid-cols-1 gap-6 sm:grid-cols-2",
+  "grid-4": "grid grid-cols-2 gap-4 sm:grid-cols-4",
+};
+---
+
+<div class={layoutClass[layout]}>
+  {
+    images.map((image) => {
+      const resolved = resolve(image.src);
+      if (!resolved) return null;
+      return (
+        <button
+          class="lightbox-trigger group cursor-zoom-in overflow-hidden"
+          data-full-src={resolved.src}
+          data-alt={image.alt}
+          type="button"
+        >
+          <img
+            src={resolved.src}
+            width={resolved.width}
+            height={resolved.height}
+            alt={image.alt}
+            loading="lazy"
+            decoding="async"
+            class="w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        </button>
+      );
+    })
+  }
+</div>

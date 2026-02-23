@@ -1,0 +1,73 @@
+---
+interface Props {
+  title: string;
+  year: number;
+  slug: string;
+  thumbnail: string;
+  hoverThumbnail?: string;
+}
+
+const { title, year, slug, thumbnail, hoverThumbnail } = Astro.props;
+
+const pngImages = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/**/*.png",
+  { eager: true },
+);
+const jpgImages = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/**/*.jpg",
+  { eager: true },
+);
+const images = { ...pngImages, ...jpgImages };
+
+function resolve(name: string) {
+  for (const ext of [".png", ".jpg"]) {
+    const key = `../assets/${name}${ext}`;
+    if (images[key]) return images[key].default;
+  }
+  return undefined;
+}
+
+const base = import.meta.env.BASE_URL;
+const thumbImg = resolve(thumbnail);
+const hoverImg = hoverThumbnail ? resolve(hoverThumbnail) : null;
+---
+
+<a
+  href={`${base}work/${slug}`}
+  class="group relative block overflow-hidden"
+  data-has-hover={hoverImg ? "true" : undefined}
+>
+  {thumbImg && (
+    <img
+      src={thumbImg.src}
+      width={thumbImg.width}
+      height={thumbImg.height}
+      alt={title}
+      class:list={[
+        "w-full object-cover transition-opacity duration-300",
+        hoverImg && "group-hover:opacity-0",
+      ]}
+      loading="lazy"
+    />
+  )}
+
+  {hoverImg && (
+    <img
+      src={hoverImg.src}
+      width={hoverImg.width}
+      height={hoverImg.height}
+      alt={`${title} — alternate`}
+      class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      loading="lazy"
+    />
+  )}
+
+  <div class="absolute inset-0 bg-white/0 transition-colors duration-200 group-hover:bg-white/15" />
+
+  <div class="mt-4 text-center">
+    <h2 class="text-lg font-normal tracking-wide text-text sm:text-xl lg:text-2xl">
+      {title}
+    </h2>
+    <span class="mt-1 block text-xs text-text-muted">{year}</span>
+  </div>
+</a>

@@ -1,0 +1,27 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { getCollection } from "astro:content";
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Layout title="Carol Rang — Work">
+  <section class="mx-auto max-w-7xl px-8 pt-28 pb-20">
+    <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        projects.map((project) => (
+          <ProjectCard
+            title={project.data.title}
+            year={project.data.year}
+            slug={project.id}
+            thumbnail={project.data.thumbnail}
+            hoverThumbnail={project.data.hoverThumbnail}
+          />
+        ))
+      }
+    </div>
+  </section>
+</Layout>

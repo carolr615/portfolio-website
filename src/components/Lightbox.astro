@@ -1,0 +1,114 @@
+---
+// Pure client-side lightbox — no props needed, wires up via DOM events
+---
+
+<div
+  id="lightbox"
+  class="fixed inset-0 z-[100] hidden items-center justify-center bg-white/94 backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Image viewer"
+>
+  <button
+    id="lightbox-close"
+    class="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full text-2xl text-text transition-colors hover:bg-black/5"
+    aria-label="Close image viewer"
+    type="button"
+  >
+    &times;
+  </button>
+
+  <button
+    id="lightbox-prev"
+    class="absolute left-4 z-10 flex h-10 w-10 items-center justify-center rounded-full text-xl text-text transition-colors hover:bg-black/5"
+    aria-label="Previous image"
+    type="button"
+  >
+    &#8249;
+  </button>
+
+  <button
+    id="lightbox-next"
+    class="absolute right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full text-xl text-text transition-colors hover:bg-black/5"
+    aria-label="Next image"
+    type="button"
+  >
+    &#8250;
+  </button>
+
+  <img
+    id="lightbox-img"
+    src=""
+    alt=""
+    class="max-h-[90vh] max-w-[90vw] object-contain"
+  />
+</div>
+
+<script>
+  const lightbox = document.getElementById("lightbox")!;
+  const img = document.getElementById("lightbox-img") as HTMLImageElement;
+  const closeBtn = document.getElementById("lightbox-close")!;
+  const prevBtn = document.getElementById("lightbox-prev")!;
+  const nextBtn = document.getElementById("lightbox-next")!;
+
+  let triggers: HTMLButtonElement[] = [];
+  let currentIndex = 0;
+
+  function collectTriggers() {
+    triggers = Array.from(document.querySelectorAll<HTMLButtonElement>(".lightbox-trigger"));
+  }
+
+  function show(index: number) {
+    collectTriggers();
+    if (index < 0 || index >= triggers.length) return;
+    currentIndex = index;
+    const t = triggers[index];
+    img.src = t.dataset.fullSrc || "";
+    img.alt = t.dataset.alt || "";
+    lightbox.classList.remove("hidden");
+    lightbox.classList.add("flex");
+    document.body.style.overflow = "hidden";
+
+    const hasMultiple = triggers.length > 1;
+    prevBtn.classList.toggle("hidden", !hasMultiple);
+    nextBtn.classList.toggle("hidden", !hasMultiple);
+  }
+
+  function hide() {
+    lightbox.classList.add("hidden");
+    lightbox.classList.remove("flex");
+    document.body.style.overflow = "";
+  }
+
+  function prev() {
+    show((currentIndex - 1 + triggers.length) % triggers.length);
+  }
+
+  function next() {
+    show((currentIndex + 1) % triggers.length);
+  }
+
+  document.addEventListener("click", (e) => {
+    const trigger = (e.target as Element).closest<HTMLButtonElement>(".lightbox-trigger");
+    if (trigger) {
+      collectTriggers();
+      const idx = triggers.indexOf(trigger);
+      if (idx !== -1) show(idx);
+    }
+  });
+
+  closeBtn.addEventListener("click", hide);
+  prevBtn.addEventListener("click", prev);
+  nextBtn.addEventListener("click", next);
+
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) hide();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.classList.contains("hidden")) return;
+    if (e.key === "Escape") hide();
+    if (e.key === "ArrowLeft") prev();
+    if (e.key === "ArrowRight") next();
+  });
+</script>

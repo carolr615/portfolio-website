@@ -1,0 +1,57 @@
+---
+title: "ANTIHERO"
+year: 2024
+description: "A rebrand of the Antihero Skateboard brand, including a new logo, shirts, and skateboard deck collection."
+tools: ["Adobe Illustrator", "Adobe Photoshop"]
+order: 0
+thumbnail: "work-thumbnails/antihero-thumb"
+sections:
+  - type: "gallery"
+    layout: "full"
+    images:
+      - src: "antihero/image-2"
+        alt: "Antihero raccoon logo design"
+  - type: "text"
+    content: "I created a new look for the Antihero Skateboard brand, including a logo, shirts, and a new collection of skateboard decks in-line with the new branding. I still wanted to maintain the brand's core values and \"gritty\" feel, and simply give it a \"face lift\" instead."
+  - type: "text"
+    content: "Antihero is a slightly lesser known skate brand that primarily creates skateboards as well as some merchandising. Their original logo was a pigeon, symbolizing resilience in cities despite often being considered vermin, before switching to their iconic eagle. Many of their decks are illustrated by a former political cartoon artist."
+  - type: "text"
+    content: "I chose a raccoon because it is another animal that can also symbolize resilience in cityscape settings. Furthermore, I wanted to still capture the chaotic and \"rough around the edges\" feel that I think is an important part of skateboarding culture as a whole, so it was a challenge trying to balance clear branding while still keeping some of the \"messy\" elements. It was an interesting challenge trying to create new branding for what is already quite an iconic brand."
+  - type: "text"
+    content: "I'm personally quite happy with how many of my illustrations as well as my logo as a whole turned out. I also feel that I captured the core values of the Antihero brand with my new look as well. My friends also loved the idea of a smoking raccoon, and I had a lot of fun with this project."
+  - type: "gallery"
+    layout: "full"
+    images:
+      - src: "antihero/image-1"
+        alt: "Antihero brand identity overview"
+      - src: "antihero/image-3"
+        alt: "Antihero brand elements"
+      - src: "antihero/image-4"
+        alt: "Antihero skateboard deck designs"
+      - src: "antihero/image-5"
+        alt: "Antihero merchandise designs"
+      - src: "antihero/image-6"
+        alt: "Antihero shirt designs"
+      - src: "antihero/image-7"
+        alt: "Antihero brand collateral"
+  - type: "text"
+    content: "BRAND IDENTITY"
+  - type: "gallery"
+    layout: "full"
+    images:
+      - src: "antihero/image-8"
+        alt: "Antihero brand identity details"
+      - src: "antihero/image-9"
+        alt: "Antihero logo iterations"
+      - src: "antihero/image-10"
+        alt: "Antihero brand process"
+  - type: "text"
+    content: "PROCESS"
+  - type: "gallery"
+    layout: "side-by-side"
+    images:
+      - src: "antihero/image-11"
+        alt: "Antihero design process sketches"
+      - src: "antihero/image-12"
+        alt: "Antihero design process reference"
+---

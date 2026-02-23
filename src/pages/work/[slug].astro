@@ -1,0 +1,62 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ImageGallery from "../../components/ImageGallery.astro";
+import Lightbox from "../../components/Lightbox.astro";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const base = import.meta.env.BASE_URL;
+const { project } = Astro.props;
+const { title, description, tools, sections } = project.data;
+---
+
+<Layout title={`Carol Rang — ${title}`} description={description}>
+  <article class="mx-auto max-w-4xl px-6 pt-28 pb-20">
+    <header class="mb-16 text-center">
+      <h1 class="text-4xl font-normal tracking-wider uppercase sm:text-5xl lg:text-6xl">
+        {title}
+      </h1>
+    </header>
+
+    <div class="space-y-8">
+      {
+        sections.map((section) => {
+          if (section.type === "text" && section.content) {
+            return (
+              <p class="text-base leading-relaxed text-gray-800 sm:text-lg sm:leading-relaxed">
+                {section.content}
+              </p>
+            );
+          }
+          if (section.type === "gallery" && section.images) {
+            return (
+              <ImageGallery
+                images={section.images}
+                layout={section.layout}
+              />
+            );
+          }
+          return null;
+        })
+      }
+    </div>
+
+    <div class="mt-20 text-center">
+      <a
+        href={`${base}work`}
+        class="inline-flex items-center gap-2 text-sm tracking-wide text-text-muted transition-colors hover:text-text"
+      >
+        <span>&larr;</span>
+        <span>Back to Work</span>
+      </a>
+    </div>
+  </article>
+  <Lightbox />
+</Layout>
