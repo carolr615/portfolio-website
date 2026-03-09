@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import heroBg from "../assets/home/hero-background.png";
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
 <section class="relative flex h-screen w-full items-center justify-center overflow-hidden">

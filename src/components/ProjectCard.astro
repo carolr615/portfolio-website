@@ -27,7 +27,7 @@ function resolve(name: string) {
   return undefined;
 }
 
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const thumbImg = resolve(thumbnail);
 const hoverImg = hoverThumbnail ? resolve(hoverThumbnail) : null;
 ---
